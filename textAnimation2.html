@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Animation with GSAP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #232323;
+            color: #fff;
+            font-family: Calibri, sans-serif;
+        }
+
+        .center {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        p {
+            width: 70%;
+            font-size: 30px;
+            display: block;
+            text-align: center;
+        }
+
+        .char {
+            font-size: 40px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="center">
+        <p id="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate incidunt praesentium, rerum voluptatem in reiciendis officia harum repudiandae tempore suscipit ex ea, adipisci ab porro.</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // Select the text and split it into characters
+        const text = document.getElementById('text');
+        const textContent = text.innerText;
+        
+        let newDom = '';
+
+        for (let i = 0; i < textContent.length; i++) {
+          console.log(`${textContent[i] === ' ' ? 'space;' : textContent[i]}`);
+            newDom += `<span 
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 40px;" class="char">${textContent[i] === " " ? '&nbsp;' : textContent[i]}</span>`;
+        }
+        
+        console.log(newDom);
+        
+
+        text.innerHTML = newDom;
+
+        // Animate each character using GSAP
+        gsap.fromTo(
+            '.char' ,
+            {
+                opacity: 0,
+                y: -50,
+                rotationX: 90, // 3D rotation
+                transformPerspective: 500,
+            },
+            {
+                opacity: 1,
+                y: 0,
+                rotationX: 0,
+                duration: 1,
+                ease: 'easeOut',
+                stagger: 0.06, // Delay between each character
+            }
+        );
+    </script>
+</body>
+</html>

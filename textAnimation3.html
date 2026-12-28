@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/gsap.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            min-height: 100vh;
+            background-color: black;
+            overflow: hidden;
+        }
+
+        .deconstructed {
+            position: relative;
+            margin: auto;
+            height: 1.71em;
+            color: transparent;
+            font-family: 'Cambay', sans-serif;
+            font-size: 10vw;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.03em;
+        }
+
+        .deconstructed > div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            color: #ffff64;
+            pointer-events: none;
+            font-style: italic;
+        }
+
+        .deconstructed > div:nth-child(1) {
+            -webkit-mask-image: linear-gradient(black 25%, transparent 25%);
+            mask-image: linear-gradient(black 25%, transparent 25%);
+        }
+
+        .deconstructed > div:nth-child(2) {
+            -webkit-mask-image: linear-gradient(transparent 25%, black 25%, black 50%, transparent 50%);
+            mask-image: linear-gradient(transparent 25%, black 25%, black 50%, transparent 50%);
+        }
+
+        .deconstructed > div:nth-child(3) {
+            -webkit-mask-image: linear-gradient(transparent 50%, black 50%, black 75%, transparent 75%);
+            mask-image: linear-gradient(transparent 50%, black 50%, black 75%, transparent 75%);
+        }
+
+        .deconstructed > div:nth-child(4) {
+            -webkit-mask-image: linear-gradient(transparent 75%, black 75%);
+            mask-image: linear-gradient(transparent 75%, black 75%);
+        }
+    </style>
+</head>
+<body>
+    <div class="deconstructed">
+        Performance
+        <div>Performance</div>
+        <div>Performance</div>
+        <div>Performance</div>
+        <div>Performance</div>
+    </div>
+
+    <script>
+        // GSAP animation with yoyo effect for each div
+        gsap.fromTo(".deconstructed > div:nth-child(1)", 
+            { x: "-150%" }, 
+            { 
+                x: "0%", 
+                duration: 2, 
+                yoyo: true,  // This makes the animation reverse after each cycle
+                ease: "power1.inOut", 
+                repeat: -1,
+                repeatDelay: 10,  // 2 minutes delay before repeating
+                delay: 0.2
+            });
+
+        gsap.fromTo(".deconstructed > div:nth-child(2)", 
+            { x: "-150%" }, 
+            { 
+                x: "0%", 
+                duration: 2, 
+                yoyo: true,  // Reverse after each cycle
+                ease: "power1.inOut", 
+                repeat: -1,
+                repeatDelay: 10,  // 2 minutes delay before repeating
+                delay: 0.4
+            });
+
+        gsap.fromTo(".deconstructed > div:nth-child(3)", 
+            { x: "-150%" }, 
+            { 
+                repeat: -1,
+                x: "0%", 
+                duration: 2, 
+                yoyo: true,  // Reverse after each cycle
+                ease: "power1.inOut", 
+                repeatDelay: 10,  // 2 minutes delay before repeating
+                delay: 0.6
+            });
+
+        gsap.fromTo(".deconstructed > div:nth-child(4)", 
+            { x: "-150%" }, 
+            { 
+                x: "0%", 
+                duration: 2, 
+                repeat: -1,
+                yoyo: true,  // Reverse after each cycle
+                ease: "power1.inOut", 
+                repeatDelay: 10,  // 2 minutes delay before repeating
+                delay: 0.8
+            });
+    </script>
+</body>
+</html>

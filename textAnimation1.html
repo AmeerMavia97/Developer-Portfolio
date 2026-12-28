@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Your Website</title>
+  <style>
+    #HoverButton {
+      position: relative;
+      /* Make sure parent element has relative positioning */
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 100vh;
+      --before-height: 180%;
+    }
+
+    #HoverButton::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: var(--before-height);
+      /* Use the custom property for height */
+      background-color: #8a6f39;
+      transition: height 0.8s;
+      /* Smooth transition */
+      top: 0;
+      border-radius: 0 0 50% 50%;
+    }
+
+    /* General styles */
+    .loading {
+      font-size: 84px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .loading span {
+      display: inline-block;
+      margin: 0 -.05em;
+    }
+  </style>
+</head>
+
+<body id="HoverButton">
+
+
+  <!-- <button id="">Hover Me!</button> -->
+
+  <h1 style="text-align: center;" id="loading" class="tracking-in-contract ">LOADING</h1>
+
+
+  <section>
+    <h2>CODE #1</h2>
+    <div class="loading loading01">
+      <span>L</span>
+      <span>O</span>
+      <span>A</span>
+      <span>D</span>
+      <span>I</span>
+      <span>N</span>
+      <span>G</span>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    const loading = document.querySelector('#loading')
+    console.log(loading.textContent);
+    const loadingval = loading.textContent
+
+    const breack = loadingval.split('')
+    loading.innerHTML = ''
+    for (let i = 0; i < breack.length; i++) {
+      console.log(breack[i]);
+      loading.innerHTML += `<span style="display: inline-block;" id="loadingtext">${breack[i]}</span>`
+
+    }
+    console.log(breack);
+
+    gsap.to("#HoverButton", {
+      delay: 1,  // Add delay of 1 second before starting animation
+      duration: 1,  // Set animation duration to 1 second
+      "--before-height": "0%", // Shrink the height to 0%
+    });
+    gsap.to('#loadingtext', {
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      yoyo: 12,
+      repeat: -1
+    })
+
+    // Wait for the DOM content to be loaded before animating
+    document.addEventListener("DOMContentLoaded", function () {
+      // Select all the span elements inside the .loading01 class
+      const spans = document.querySelectorAll(".loading01 span");
+
+      // GSAP animation with stagger effect
+      gsap.fromTo(
+        spans, // Targeting each span element
+        {
+          opacity: 1, // Start from opacity 1 (fully visible)
+        },
+        {
+          opacity: 0, // Animate to opacity 0 (invisible)
+          duration: 1.4, // Set the duration of each fade
+          repeat: -1, // Infinite loop
+          yoyo: true, // Make the animation reverse (fade in and out)
+          stagger: 0.1, // Stagger each span's animation by 0.1 seconds
+        }
+      );
+    });
+
+  </script>
+</body>
+
+</html>
