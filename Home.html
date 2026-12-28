@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mouse Image Scatter</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+       .hero img {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hero img.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero img.hide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+
+        <h1>Hello italian Disco</h1>
+    </section>
+
+   <script>
+    const hero = document.querySelector(".hero");
+
+const images = [
+    "assets/image1.png",
+    "assets/image2.png",
+    "assets/image3.png",
+    "assets/image4.png",
+    "assets/image5.png",
+    "assets/image6.png",
+    "assets/image7.jpg",
+    "assets/image8.png",
+    "assets/image9.png",
+    "assets/image10.jpg",
+  
+];
+
+let lastSpawn = 0;
+
+document.addEventListener("mousemove", (e) => {
+  const now = Date.now();
+  if (now - lastSpawn < 120) return;
+
+  lastSpawn = now;
+
+  const img = document.createElement("img");
+  img.src = images[Math.floor(Math.random() * images.length)];
+
+  const offsetX = (Math.random() - 0.5) * 200;
+  const offsetY = (Math.random() - 0.5) * 200;
+
+  img.style.left = e.clientX + offsetX + "px";
+  img.style.top = e.clientY + offsetY + "px";
+
+  hero.appendChild(img);
+
+  setTimeout(() => img.classList.add("show"), 10);
+
+  // 🔥 fade out early
+  setTimeout(() => {
+    img.classList.remove("show");
+    img.classList.add("hide");
+  }, 700); // pehle 1500 tha → ab faster
+
+  // remove after fade
+  setTimeout(() => {
+    img.remove();
+  }, 1000);
+});
+   </script>
+</body>
+
+</html>

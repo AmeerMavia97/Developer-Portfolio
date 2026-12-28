@@ -1,0 +1,28 @@
+.main-div:hover .trans{
+    opacity: 1;
+    transition: 0.5s; 
+    bottom: 20px;
+    z-index: 50;
+    
+}
+.main-div:hover img{
+    transform: scale(1.1);
+}
+.main-div{
+    overflow: hidden;
+}   
+@keyframes tracking-in-expand {
+    0% {
+      letter-spacing: 2em;
+      opacity: 0;
+    }
+    100% {
+      letter-spacing: normal;
+      opacity: 1;
+    }
+  }
+  .tracking-animation {
+    animation-iteration-count: 1;
+    direction: none;
+    animation: tracking-in-expand 0.7S ease-out none;
+}
